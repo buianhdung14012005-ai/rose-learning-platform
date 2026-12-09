@@ -1,0 +1,78 @@
+/* ROSE – Learn, Grow, Bloom Design Tokens */
+/* Two equal aesthetic themes: Pastel Pink & Pastel Sky Blue (not gender-assigned) */
+
+:root,
+[data-theme='pastel-pink'] {
+  --color-primary: #f4b8cc;
+  --color-secondary: #f9dce6;
+  --color-bg: #fff7fa;
+  --color-accent: #e88eae;
+  --color-accent-strong: #d46b90;
+  --color-text: #51434a;
+  --color-text-muted: #7b6a72;
+  --color-surface: #ffffff;
+  --color-surface-soft: #fffbfd;
+  --color-border: #f1d4df;
+  --color-border-strong: #e8b8c9;
+  --color-on-accent: #ffffff;
+  --color-ring: rgba(232, 142, 174, 0.32);
+  --shadow-sm: 0 2px 8px rgba(81, 67, 74, 0.05);
+  --shadow-md: 0 8px 24px rgba(81, 67, 74, 0.07);
+  --shadow-lg: 0 16px 40px rgba(81, 67, 74, 0.1);
+}
+
+[data-theme='pastel-sky-blue'] {
+  --color-primary: #a9d5f2;
+  --color-secondary: #d8edfa;
+  --color-bg: #f5faff;
+  --color-accent: #77b9e4;
+  --color-accent-strong: #4e98ca;
+  --color-text: #34495a;
+  --color-text-muted: #5d7487;
+  --color-surface: #ffffff;
+  --color-surface-soft: #fafdff;
+  --color-border: #cde3f2;
+  --color-border-strong: #a3cde9;
+  --color-on-accent: #ffffff;
+  --color-ring: rgba(119, 185, 228, 0.34);
+  --shadow-sm: 0 2px 8px rgba(52, 73, 90, 0.05);
+  --shadow-md: 0 8px 24px rgba(52, 73, 90, 0.08);
+  --shadow-lg: 0 16px 40px rgba(52, 73, 90, 0.11);
+}
+
+:root {
+  /* Semantic status colors - gentle pastel yet legible */
+  --status-success-bg: #eaf7ef;
+  --status-success-border: #b8e3c8;
+  --status-success-text: #276744;
+
+  --status-warning-bg: #fff6e5;
+  --status-warning-border: #f5d89e;
+  --status-warning-text: #845916;
+
+  --status-danger-bg: #fdeeee;
+  --status-danger-border: #f3c1c1;
+  --status-danger-text: #9b3535;
+
+  --status-info-bg: #edf5fc;
+  --status-info-border: #c1dcf2;
+  --status-info-text: #2c5b82;
+
+  /* Typography */
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Nunito', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-zh: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  /* Radii & Spacing */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+
+  --container-max: 1140px;
+  --nav-height: 70px;
+
+  --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-smooth: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}

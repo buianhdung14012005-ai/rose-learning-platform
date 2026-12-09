@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper: user must be signed in and accessing only their own document tree
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Default deny everything not explicitly matched
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Parent user root document
+    match /users/{userId} {
+      allow read, create, update, delete: if isOwner(userId);
+
+      // User settings & theme preferences
+      match /settings/{settingId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+
+      // Child profiles managed by this parent account
+      match /childProfiles/{childId} {
+        allow read, create, update, delete: if isOwner(userId)
+          && (request.method == 'delete'
+              || (request.resource.data.nickname is string
+                  && request.resource.data.nickname.size() > 0
+                  && request.resource.data.nickname.size() <= 40));
+
+        // Card-level learning progress & spaced repetition state
+        match /progress/{cardId} {
+          allow read, create, update, delete: if isOwner(userId);
+        }
+
+        // Completed practice / review activities
+        match /activities/{activityId} {
+          allow read, create, update, delete: if isOwner(userId);
+        }
+      }
+    }
+  }
+}
